@@ -31,7 +31,7 @@ export function TrackItem({ track, index, isActive, isPlaying, onPlay }: Props) 
   const { playNext, playLast } = useMusicPlayerContext();
   const { openPlaylistPicker } = usePlaylistPicker();
 
-  const displayCover = useSongCover(track);
+  const displayCover = useSongCover(track, true);
   const downloaded = isDownloaded(track.id);
   const downloading = isDownloading(track.id);
   const fav = isFavourite(track.id);

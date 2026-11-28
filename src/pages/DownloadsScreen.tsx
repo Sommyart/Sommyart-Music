@@ -20,7 +20,7 @@ function formatBytes(bytes: number): string {
 function DownloadedTrackItem({ track, list, onRemove }: { track: Track & { downloadedAt: string }; list: Track[]; onRemove: () => void }) {
   const { currentTrack, isPlaying, playContext } = useMusicPlayerContext();
 
-  const displayCover = useSongCover(track);
+  const displayCover = useSongCover(track, true);
   const isActive = currentTrack?.id === track.id;
   const playing = isActive && isPlaying;
 
