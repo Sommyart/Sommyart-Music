@@ -76,7 +76,7 @@ function Login({ onDone }: { onDone: () => void }) {
             <h1 className="text-lg font-bold">Save your recovery codes</h1>
             <p className="text-sm text-muted-foreground">If you forget your PIN, one of these codes lets you reset it. Each works once. They are shown only now.</p>
           </div>
-          <div className="grid gap-1 font-mono text-sm text-center bg-background/50 rounded-xl p-3" data-testid="recovery-codes">
+          <div className="selectable grid gap-1 font-mono text-sm text-center bg-background/50 rounded-xl p-3" data-testid="recovery-codes">
             {codes.map((c) => <div key={c}>{c}</div>)}
           </div>
           <Button

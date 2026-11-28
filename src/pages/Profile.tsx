@@ -198,7 +198,7 @@ export default function Profile() {
                 </p>
                 {newCodes ? (
                   <>
-                    <div className="grid grid-cols-2 gap-2 rounded-md border border-primary/30 bg-secondary/40 p-3 font-mono text-sm">
+                    <div className="selectable grid grid-cols-2 gap-2 rounded-md border border-primary/30 bg-secondary/40 p-3 font-mono text-sm">
                       {newCodes.map((c) => <div key={c} className="tracking-wider">{c}</div>)}
                     </div>
                     <Button
