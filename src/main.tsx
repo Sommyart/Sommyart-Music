@@ -11,7 +11,7 @@ import { UpdatePrompt } from "@/components/UpdatePrompt";
 // (VITE_APP=studio), so the listener app never contains the upload dashboard UI.
 const isStudio =
   import.meta.env.VITE_APP === "studio" ||
-  /^sommyart-studio[.-]/.test(window.location.hostname);
+  /^(sommyart-studio[.-]|studio\.)/.test(window.location.hostname);
 const Studio = lazy(() => import("./studio/Studio"));
 
 if (isStudio) {
