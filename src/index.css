@@ -77,8 +77,6 @@
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     overflow-x: hidden;
-    /* No pull-down-to-refresh or stretchy edge, like an installed app. */
-    overscroll-behavior-y: none;
   }
   /* Behave like an app, not a web page: pressing and holding does not select text or show
      the Copy / Select all / Share bar, and taps do not flash. Typing boxes still work. */
