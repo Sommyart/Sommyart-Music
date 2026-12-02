@@ -1,5 +1,5 @@
 /** The public web address of the listener app. Share links always point here. */
-export const PUBLIC_SITE = "https://sommyart-music.vercel.app";
+export const PUBLIC_SITE = "https://music.sommyartimagery.online";
 
 /**
  * The address to put in a link that other people will open. Inside the Android app the page's own

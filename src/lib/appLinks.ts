@@ -6,7 +6,7 @@ import { PUBLIC_SITE } from "@/lib/publicLink";
 export function pathFromLink(url: string): string | null {
   try {
     const u = new URL(url);
-    if (u.origin !== PUBLIC_SITE) return null;
+    if (u.origin !== PUBLIC_SITE && u.origin !== "https://sommyart-music.vercel.app") return null;
     const m = u.pathname.match(/^\/(song|album)\/([0-9a-f-]{36})\/?$/i);
     return m ? `/${m[1].toLowerCase()}/${m[2]}` : null;
   } catch {

@@ -7,7 +7,7 @@ export const config = { runtime: "edge" };
 const SUPABASE_URL = "https://biksluembwawllqdalct.supabase.co";
 // The public (publishable) key: the same one the website already ships to every visitor.
 const SUPABASE_KEY = "sb_publishable_QYfrSeMI1myHi7G21q-RXA_ozzllW2I";
-const SITE = "https://sommyart-music.vercel.app";
+const SITE = "https://music.sommyartimagery.online";
 const FALLBACK_IMAGE = `${SITE}/icons/icon-512.png`;
 
 type Meta = { title: string; description: string; image: string; url: string; type: string };
