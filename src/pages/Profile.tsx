@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { useOnline } from "@/hooks/useOnline";
+import { useLinkGoogle } from "@/components/LinkGooglePrompt";
+import { linkedGoogleEmail } from "@/lib/googleAuth";
 import {
   cleanCode,
   codeLooksComplete,
@@ -69,6 +71,11 @@ export default function Profile() {
   const [addCode, setAddCode] = useState("");
   const [addCodeSent, setAddCodeSent] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [googleEmail, setGoogleEmail] = useState<string | null>(null);
+  const google = useLinkGoogle();
+  useEffect(() => {
+    linkedGoogleEmail().then(setGoogleEmail).catch(() => {});
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -295,6 +302,20 @@ export default function Profile() {
                   {savingName ? "Saving…" : "Save"}
                 </Button>
               </div>
+            </section>
+
+            <section className={card}>
+              <h2 className="text-sm font-display tracking-wider">Google</h2>
+              {googleEmail ? (
+                <p className="text-xs text-muted-foreground">Linked: {googleEmail}. You can sign in with Google.</p>
+              ) : (
+                <>
+                  <p className="text-xs text-muted-foreground">Link Google to sign in with one tap and recover your account.</p>
+                  <Button onClick={() => google.run(() => linkedGoogleEmail().then(setGoogleEmail))} disabled={google.busy || !online}>
+                    {google.busy ? "Please wait…" : "Link Google"}
+                  </Button>
+                </>
+              )}
             </section>
 
             {!realEmail && (

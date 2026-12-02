@@ -17,6 +17,10 @@ const config: CapacitorConfig = {
       smallIcon: "ic_stat_music",
       iconColor: "#00E5FF",
     },
+    SocialLogin: {
+      // Only Google is needed; leaving the others out keeps the app small and avoids extra permissions.
+      providers: { google: true, facebook: false, apple: false, twitter: false },
+    },
     PushNotifications: {
       presentationOptions: ["alert", "sound"],
     },

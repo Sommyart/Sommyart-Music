@@ -17,6 +17,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { useOnline } from "@/hooks/useOnline";
 import { Copy, Download, ShieldCheck } from "lucide-react";
+import { GoogleButton } from "@/components/GoogleButton";
 import { EmailAuthForm, EMAIL_AUTH_START } from "@/components/EmailAuthForm";
 
 type Mode = "signin" | "signup" | "forgot";
@@ -269,6 +270,8 @@ export function AuthGate() {
           </DialogTitle>
           <DialogDescription>{method === "email" ? emailHeading.hint : descriptions[mode]}</DialogDescription>
         </DialogHeader>
+
+        <GoogleButton />
 
         <div role="tablist" aria-label="How to sign in" className="grid grid-cols-2 gap-1 rounded-md border border-primary/30 p-1 text-xs">
           {(["email", "pin"] as const).map((m) => (

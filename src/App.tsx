@@ -35,6 +35,7 @@ import NotFound from "./pages/NotFound";
 import OAuthConsent from "./pages/OAuthConsent";
 import InstallPrompt from "./components/InstallPrompt";
 import { AuthGate } from "./components/AuthGate";
+import { LinkGooglePrompt } from "./components/LinkGooglePrompt";
 import SongDetail from "./pages/SongDetail";
 import MyPlaylists from "./pages/MyPlaylists";
 import MyPlaylistDetail from "./pages/MyPlaylistDetail";
@@ -122,6 +123,7 @@ const App = () => (
               <UpdatePrompt />
               <NotificationPrompt />
               <AuthGate />
+              <LinkGooglePrompt />
               <PlaylistPickerProvider>
                 <AppShell />
               </PlaylistPickerProvider>
