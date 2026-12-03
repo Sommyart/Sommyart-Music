@@ -56,14 +56,14 @@ const Index = () => {
       "@type": "MusicRecording",
       name: t.title,
       byArtist: { "@type": "MusicGroup", name: t.artist },
-      url: `https://sommyart-muziq.lovable.app/player`,
+      url: `https://music.sommyartimagery.online/player`,
     }));
     return [
       {
         "@context": "https://schema.org",
         "@type": "MusicGroup",
         name: "Sommyart Music",
-        url: "https://sommyart-muziq.lovable.app/",
+        url: "https://music.sommyartimagery.online/",
         description: "Futuristic neon-blue music streaming featuring exclusive tracks and a Kosher Acapella section.",
       },
       ...recordings,
