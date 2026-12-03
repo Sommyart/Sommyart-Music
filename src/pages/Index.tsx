@@ -73,8 +73,8 @@ const Index = () => {
   return (
     <div className="min-h-screen pb-40">
       <SEO
-        title="Sommyart Music — Stream Futuristic Neon Beats"
-        description="Discover and stream exclusive holographic tracks on Sommyart Music. New releases, Kosher Acapella, lyrics and offline playback in one neon-blue PWA."
+        title="Sommyart Music | Stream and Download Music Offline"
+        description="Sommyart Music is the official music app of Sommyart. Stream new songs and albums, make playlists and download music to play offline on Android and the web."
         path="/"
         jsonLd={jsonLd}
       />
