@@ -21,7 +21,7 @@ async function nativeIdToken(): Promise<string> {
   await initNative();
   const res = await SocialLogin.login({
     provider: "google",
-    options: { scopes: ["email", "profile"], filterByAuthorizedAccounts: false },
+    options: { filterByAuthorizedAccounts: false },
   });
   const result: any = res.result;
   if (!result?.idToken) throw new Error("Google did not return a sign-in token. Please try again.");
