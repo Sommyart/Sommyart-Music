@@ -18,8 +18,8 @@ const config: CapacitorConfig = {
       iconColor: "#00E5FF",
     },
     SocialLogin: {
-      // Only Google is needed; leaving the others out keeps the app small and avoids extra permissions.
-      providers: { google: true, facebook: false, apple: false, twitter: false },
+      // Only Google is needed; Facebook is left out to avoid its advertising permission; Apple stays because its browser library must match the one Google sign-in uses.
+      providers: { google: true, facebook: false, apple: true, twitter: false },
     },
     PushNotifications: {
       presentationOptions: ["alert", "sound"],
