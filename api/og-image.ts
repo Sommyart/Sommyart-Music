@@ -2,7 +2,7 @@
 // pictures that are too large, and the original covers are full-size PNGs.
 import sharp from "sharp";
 
-const ALLOWED = ["https://pub-d871fc1e9c284711846ff7b27f8f8f1b.r2.dev/", "https://music.sommyartimagery.online/", "https://sommyart-music.vercel.app/"];
+const ALLOWED = ["https://media.sommyartimagery.online/", "https://pub-d871fc1e9c284711846ff7b27f8f8f1b.r2.dev/", "https://music.sommyartimagery.online/", "https://sommyart-music.vercel.app/"];
 const SIZE = 600;
 
 export default async function handler(req: any, res: any) {

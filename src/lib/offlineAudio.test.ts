@@ -100,6 +100,8 @@ describe("songs saved before the move to R2", () => {
     expect(m.legacyUrls(`${R2}/music/a.mp3`)).toEqual([`${OLD}/music/a.mp3`]);
     expect(m.legacyUrls(`${R2}/covers/c.png`)).toEqual([`${OLD}/covers/c.png`]);
     expect(m.legacyUrls(`${R2}/bundled/Anointed.mp3`)).toEqual([`${window.location.origin}/music/Anointed.mp3`]);
+    const MEDIA = "https://media.sommyartimagery.online";
+    expect(m.legacyUrls(`${MEDIA}/music/a.mp3`)).toEqual([`${R2}/music/a.mp3`, `${OLD}/music/a.mp3`]);
     expect(m.legacyUrls("https://other.example.com/x.mp3")).toEqual([]);
   });
 

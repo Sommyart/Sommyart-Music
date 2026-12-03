@@ -22,23 +22,28 @@ function absolute(url: string): string {
   return url.startsWith("http") ? url : `${window.location.origin}${url}`;
 }
 
-/** Where the music and cover files live now, and where they lived before the move to Cloudflare R2. */
-const R2_BASE = "https://pub-d871fc1e9c284711846ff7b27f8f8f1b.r2.dev";
+/** Where the music and cover files live now (own domain, behind Cloudflare's cache), and where they lived before. */
+const MEDIA_BASE = "https://media.sommyartimagery.online";
+const R2_DEV_BASE = "https://pub-d871fc1e9c284711846ff7b27f8f8f1b.r2.dev";
 const OLD_STORAGE_BASE = "https://biksluembwawllqdalct.supabase.co/storage/v1/object/public";
 
 /**
- * Earlier addresses of the same file. Songs saved on a device before the move to R2 were stored under the
- * old address, so we look there too and they keep playing offline without being downloaded again.
+ * Earlier addresses of the same file. Songs saved on a device under an older address (the Cloudflare test
+ * address, or the storage used before R2) are looked up there too, so they keep playing offline without
+ * being downloaded again.
  */
 export function legacyUrls(full: string): string[] {
-  if (!full.startsWith(`${R2_BASE}/`)) return [];
-  const rest = full.slice(R2_BASE.length + 1);
+  const base = full.startsWith(`${MEDIA_BASE}/`) ? MEDIA_BASE : full.startsWith(`${R2_DEV_BASE}/`) ? R2_DEV_BASE : null;
+  if (!base) return [];
+  const rest = full.slice(base.length + 1);
+  const out: string[] = [];
+  if (base === MEDIA_BASE) out.push(`${R2_DEV_BASE}/${rest}`);
   if (rest.startsWith("bundled/")) {
-    if (typeof window === "undefined") return [];
-    return [`${window.location.origin}/music/${rest.slice("bundled/".length)}`];
+    if (typeof window !== "undefined") out.push(`${window.location.origin}/music/${rest.slice("bundled/".length)}`);
+  } else if (rest.startsWith("music/") || rest.startsWith("covers/")) {
+    out.push(`${OLD_STORAGE_BASE}/${rest}`);
   }
-  if (rest.startsWith("music/") || rest.startsWith("covers/")) return [`${OLD_STORAGE_BASE}/${rest}`];
-  return [];
+  return out;
 }
 
 /**

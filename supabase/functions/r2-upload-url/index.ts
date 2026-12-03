@@ -7,7 +7,7 @@ import { AwsClient } from "https://esm.sh/aws4fetch";
 //   music, covers: admins anywhere; approved artists only in artists/<their user id>/...
 //   avatars: any signed-in person, only in <their user id>/..., small pictures only
 
-const PUBLIC_BASE = "https://pub-d871fc1e9c284711846ff7b27f8f8f1b.r2.dev";
+const PUBLIC_BASE = "https://media.sommyartimagery.online";
 const CACHE = "public, max-age=31536000, immutable";
 const MAX_MB = { music: 50, covers: 20, avatars: 2 } as const;
 type Bucket = keyof typeof MAX_MB;
