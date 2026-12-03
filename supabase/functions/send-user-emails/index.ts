@@ -106,8 +106,9 @@ const nameOf = (u: any) => String(u?.user_metadata?.display_name || u?.user_meta
 /* --------------------------------- Handler --------------------------------- */
 
 Deno.serve(async (req) => {
-  const secret = Deno.env.get("PUSH_WEBHOOK_SECRET");
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data: secretRow } = await db.rpc("email_webhook_secret");
+  const secret: string | null = typeof secretRow === "string" ? secretRow : null;
   const url = new URL(req.url);
 
   // Unsubscribe link (GET from the email, POST from a mail app's one-click button).
