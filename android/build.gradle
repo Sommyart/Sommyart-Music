@@ -24,6 +24,10 @@ allprojects {
         maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
+    // browser 1.9.0 needs Android API 36; 1.8.0 works with the API 35 this app is built against.
+    configurations.all {
+        resolutionStrategy.force 'androidx.browser:browser:1.8.0'
+    }
 }
 
 task clean(type: Delete) {
