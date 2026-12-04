@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { coverUrl } from "@/lib/coverSize";
 
 /**
  * A cover picture that tries again when it does not arrive (a bad moment on the network),
  * and shows a plain tile instead of a broken-picture icon if it still cannot load.
  */
-export function CoverImage({ src, alt, className }: { src?: string | null; alt: string; className?: string }) {
+export function CoverImage({ src, alt, className, width = 400 }: { src?: string | null; alt: string; className?: string; width?: number }) {
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
 
@@ -26,7 +27,9 @@ export function CoverImage({ src, alt, className }: { src?: string | null; alt: 
   }
 
   // Retrying with a changed ending makes the browser ask again instead of reusing the failed answer.
-  const url = attempt === 0 ? src : `${src}${src.includes("?") ? "&" : "?"}r=${attempt}`;
+  // Last attempt falls back to the full-size original in case resizing is unavailable.
+  const base = attempt >= 3 ? src : coverUrl(src, width)!;
+  const url = attempt === 0 ? base : `${base}${base.includes("?") ? "&" : "?"}r=${attempt}`;
   return (
     <img
       src={url}
@@ -35,7 +38,7 @@ export function CoverImage({ src, alt, className }: { src?: string | null; alt: 
       decoding="async"
       className={className}
       onError={() => {
-        if (attempt >= 3) return setFailed(true);
+        if (attempt >= 4) return setFailed(true);
         window.setTimeout(() => setAttempt((a) => a + 1), 800 * (attempt + 1));
       }}
     />
