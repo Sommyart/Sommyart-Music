@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Play, Disc3, Share2, Lock } from "lucide-react";
+import { DownloadCollectionButton } from "@/components/DownloadCollectionButton";
 import { supabase } from "@/integrations/supabase/client";
 import { setPendingDestination } from "@/lib/pendingDestination";
 import { toast } from "@/hooks/use-toast";
@@ -8,6 +9,7 @@ import { useAlbum } from "@/hooks/useAlbums";
 import { useMusicPlayerContext } from "@/contexts/MusicPlayerContext";
 import { TrackItem } from "@/components/playlist/TrackItem";
 import { SEO } from "@/components/SEO";
+import { albumLink } from "@/lib/publicLink";
 
 const AlbumDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -44,7 +46,7 @@ const AlbumDetail = () => {
     navigate("/player", { replace: true });
   }, [autoplay, started, authed, tracks.length]);
 
-  const shareUrl = `${window.location.origin}/album/${id}`;
+  const shareUrl = albumLink(id ?? "");
   const handleShare = async () => {
     if (!album) return;
     try {
@@ -96,7 +98,7 @@ const AlbumDetail = () => {
   }
 
   return (
-    <div className="min-h-screen pb-36">
+    <div className="min-h-screen pb-40">
       <SEO
         title={`${album.title} — ${album.artistName}`}
         description={
@@ -153,6 +155,7 @@ const AlbumDetail = () => {
           >
             <Play size={16} /> PLAY ALBUM
           </button>
+          <DownloadCollectionButton tracks={tracks} label={album.title} />
           <button
             onClick={handleShare}
             aria-label="Share album"
