@@ -47,9 +47,8 @@ const PlayerScreen = () => {
   const trackTitle = track ? `${track.title} — ${track.artist}` : "Now Playing";
 
   return (
-    // On computers, with lyrics showing, the screen is fixed to the window height and only the lyrics scroll.
-    // Phones keep the original behaviour.
-    <div className={`min-h-screen ${lyricsOn ? "lg:h-[100dvh] lg:min-h-0 lg:overflow-hidden" : ""} flex flex-col relative`}>
+    // With lyrics showing, the screen is fixed to the window height (phones and computers) and only the lyrics scroll.
+    <div className={`min-h-screen ${lyricsOn ? "h-[100dvh] min-h-0 overflow-hidden" : ""} flex flex-col relative`}>
       <SEO
         title={`${trackTitle} | Sommyart Music Player`}
         description={`Holographic full-screen player with lyrics and waveform visualizer. ${track ? `Now playing ${track.title} by ${track.artist}.` : "Stream exclusive neon tracks on Sommyart Music."}`}
@@ -124,7 +123,7 @@ const PlayerScreen = () => {
       </div>
 
       {/* Body: stacked on phones, two columns on desktop */}
-      <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center lg:justify-center lg:gap-12 lg:px-10 lg:max-w-5xl lg:mx-auto lg:w-full min-h-0 lg:overflow-hidden">
+      <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center lg:justify-center lg:gap-12 lg:px-10 lg:max-w-5xl lg:mx-auto lg:w-full min-h-0 overflow-hidden">
         {/* Artwork or lyrics */}
         <div className="flex-1 lg:flex-none lg:w-1/2 lg:self-stretch lg:py-4 flex flex-col items-center justify-center px-2 min-h-0">
           {lyricsOn ? (

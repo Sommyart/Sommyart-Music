@@ -32,10 +32,10 @@ describe("lyrics scrolling", () => {
     expect(box).toHaveBeenCalled();
   });
 
-  it("on a phone keeps the original scrolling", () => {
+  it("on a phone also moves only the lyrics box, never the page", () => {
     screen(false);
     const { page, box } = play();
-    expect(page).toHaveBeenCalled();
-    expect(box).not.toHaveBeenCalled();
+    expect(page).not.toHaveBeenCalled();
+    expect(box).toHaveBeenCalled();
   });
 });
