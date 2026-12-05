@@ -1,3 +1,4 @@
+import { applySkin } from "@/lib/skin";
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import { lazy, Suspense } from "react";
@@ -30,6 +31,8 @@ if (isStudio) {
   setHead('meta[name="apple-mobile-web-app-title"]', "content", "Studio");
   setHead('meta[name="application-name"]', "content", "Sommyart Studio");
 }
+
+applySkin();
 
 createRoot(document.getElementById("root")!).render(
   isStudio ? (

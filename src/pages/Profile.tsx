@@ -23,6 +23,7 @@ import {
   type Profile as ProfileRow,
 } from "@/lib/account";
 import { uploadAvatar } from "@/lib/avatar";
+import { getSkin, setSkin, type Skin } from "@/lib/skin";
 
 // The generated types lag behind the schema (new profile columns).
 const supabase = typedClient as any;
@@ -235,6 +236,8 @@ export default function Profile() {
     }
   };
 
+  const [skin, setSkinState] = useState<Skin>(getSkin());
+
   const signOut = async () => {
     await supabase.auth.signOut();
     navigate("/");
@@ -292,6 +295,24 @@ export default function Profile() {
                   <p className="text-[11px] text-muted-foreground">{label}</p>
                 </div>
               ))}
+            </section>
+
+            <section className={card}>
+              <h2 className="text-sm font-display tracking-wider">Skin</h2>
+              <div className="grid grid-cols-2 gap-2">
+                {([["cyan", "Neon blue", "#00d4ff", "#0a1024"], ["green", "Black and green", "#39ff14", "#050805"]] as [Skin, string, string, string][]).map(([id, label, glow, bg]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={skin === id}
+                    onClick={() => { setSkin(id); setSkinState(id); }}
+                    className={`rounded-xl border p-3 text-xs font-display tracking-wide transition-all ${skin === id ? "border-primary text-primary neon-glow" : "border-border/50 text-muted-foreground"}`}
+                  >
+                    <span className="mx-auto mb-2 block h-8 rounded-lg" style={{ background: bg, border: `1px solid ${glow}`, boxShadow: `0 0 12px ${glow}66` }} />
+                    {label}
+                  </button>
+                ))}
+              </div>
             </section>
 
             <section className={card}>
