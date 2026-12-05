@@ -127,7 +127,7 @@ const PlayerScreen = () => {
         {/* Artwork or lyrics */}
         <div className="flex-1 lg:flex-none lg:w-1/2 lg:self-stretch lg:py-4 flex flex-col items-center justify-center px-2 min-h-0">
           {lyricsOn ? (
-            <div className="w-full flex-1 min-h-0 lg:max-h-[28rem]">
+            <div className="glass w-full flex-1 min-h-0 lg:max-h-[28rem] rounded-3xl border border-primary/30 shadow-[0_0_24px_hsl(var(--primary)/0.15)] overflow-hidden">
               <LyricsView lyrics={track!.lyrics!} currentTime={player.currentTime} />
             </div>
           ) : (
