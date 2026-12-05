@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://sommyart-muziq.lovable.app/sitemap.xml
+Sitemap: https://music.sommyartimagery.online/sitemap.xml

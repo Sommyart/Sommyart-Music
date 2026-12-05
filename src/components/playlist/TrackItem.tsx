@@ -1,10 +1,12 @@
-import { Play, Pause, Download, Check, Loader2, Heart, MoreVertical, ListMusic, CornerDownRight, Share2 } from "lucide-react";
+import { Play, Pause, Download, Heart, MoreVertical, ListMusic, ListEnd, ListPlus, CornerDownRight, Share2, Trash2 } from "lucide-react";
+import { MarqueeText } from "@/components/MarqueeText";
+import { DownloadedBadge } from "@/components/DownloadCollectionButton";
 import { Track } from "@/lib/tracks";
 import { useState, useEffect } from "react";
-import { extractCoverArt } from "@/lib/extractCoverArt";
 import { useDownloadContext } from "@/contexts/DownloadContext";
 import { useFavouritesContext } from "@/contexts/FavouritesContext";
 import { useMusicPlayerContext } from "@/contexts/MusicPlayerContext";
+import { usePlaylistPicker } from "@/contexts/PlaylistPickerContext";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,6 +14,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "@/hooks/use-toast";
+import { shareTrack } from "@/lib/share";
+import { useSongCover } from "@/hooks/useSongCover";
 
 interface Props {
   track: Track;
@@ -22,25 +26,21 @@ interface Props {
 }
 
 export function TrackItem({ track, index, isActive, isPlaying, onPlay }: Props) {
-  const [cover, setCover] = useState<string | null>(null);
-  const { downloadTrack, isDownloaded, isDownloading } = useDownloadContext();
+  const { downloadTrack, removeDownload, isDownloaded, isDownloading } = useDownloadContext();
   const { isFavourite, toggleFavourite } = useFavouritesContext();
-  const { playNext, addToQueue } = useMusicPlayerContext();
+  const { playNext, playLast } = useMusicPlayerContext();
+  const { openPlaylistPicker } = usePlaylistPicker();
 
-  useEffect(() => {
-    extractCoverArt(track.audioUrl).then((c) => {
-      if (c) setCover(c);
-    });
-  }, [track.audioUrl]);
-
-  const displayCover = cover || track.coverUrl;
+  const displayCover = useSongCover(track, true);
   const downloaded = isDownloaded(track.id);
   const downloading = isDownloading(track.id);
   const fav = isFavourite(track.id);
 
-  const handleDownload = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!downloaded && !downloading) downloadTrack(track);
+  const handleDownload = () => {
+    if (!downloaded && !downloading) {
+      downloadTrack(track);
+      toast({ title: "Downloading", description: track.title });
+    }
   };
 
   const handleFavourite = (e: React.MouseEvent) => {
@@ -48,24 +48,7 @@ export function TrackItem({ track, index, isActive, isPlaying, onPlay }: Props) 
     toggleFavourite(track.id);
   };
 
-  const shareUrl = `${window.location.origin}/song/${track.id}`;
-
-  const handleShare = async () => {
-    const data = {
-      title: `${track.title} — ${track.artist}`,
-      text: `Listen to ${track.title} by ${track.artist} on Sommyart Music`,
-      url: shareUrl,
-    };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else {
-        await navigator.clipboard.writeText(shareUrl);
-        toast({ title: "Link copied", description: shareUrl });
-      }
-    } catch {
-      /* share cancelled */
-    }
-  };
+  const handleShare = () => shareTrack(track);
 
   return (
     <div
@@ -82,10 +65,9 @@ export function TrackItem({ track, index, isActive, isPlaying, onPlay }: Props) 
           <img src={displayCover} alt={`${track.title} artwork`} className="w-full h-full object-cover" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className={`text-sm font-medium truncate ${isActive ? "text-primary neon-text" : "text-foreground"}`}>
-            {track.title}
-          </p>
-          <div className="flex items-center gap-2">
+          <MarqueeText text={track.title} active={isActive} className={`text-sm font-medium ${isActive ? "text-primary neon-text" : "text-foreground"}`} />
+          <div className="flex items-center gap-1.5">
+            {(downloaded || downloading) && <DownloadedBadge downloading={downloading} />}
             <p className="text-xs text-muted-foreground truncate">{track.artist}</p>
             {track.genre && (
               <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-primary/10 text-primary shrink-0">
@@ -107,23 +89,6 @@ export function TrackItem({ track, index, isActive, isPlaying, onPlay }: Props) 
         <Heart size={14} fill={fav ? "currentColor" : "none"} />
       </button>
 
-      {/* Download */}
-      <button
-        onClick={handleDownload}
-        aria-label={downloaded ? "Downloaded" : "Download track"}
-        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-          downloaded ? "text-primary" : "text-muted-foreground hover:text-primary"
-        }`}
-      >
-        {downloading ? (
-          <Loader2 size={14} className="animate-spin" />
-        ) : downloaded ? (
-          <Check size={14} />
-        ) : (
-          <Download size={14} />
-        )}
-      </button>
-
       {/* Play state indicator */}
       <div className="w-6 flex items-center justify-center flex-shrink-0 text-primary">
         {isActive && (isPlaying ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />)}
@@ -139,13 +104,25 @@ export function TrackItem({ track, index, isActive, isPlaying, onPlay }: Props) 
             <MoreVertical size={16} />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuContent align="end" className="w-52">
           <DropdownMenuItem onClick={() => { playNext(track); toast({ title: "Playing next", description: track.title }); }}>
             <CornerDownRight size={14} className="mr-2" /> Play next
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => { addToQueue(track); toast({ title: "Added to queue", description: track.title }); }}>
-            <ListMusic size={14} className="mr-2" /> Add to queue
+          <DropdownMenuItem onClick={() => { playLast(track); toast({ title: "Added to the end of the queue", description: track.title }); }}>
+            <ListEnd size={14} className="mr-2" /> Play last
           </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => openPlaylistPicker(track)}>
+            <ListPlus size={14} className="mr-2" /> Add to playlist
+          </DropdownMenuItem>
+          {downloaded ? (
+            <DropdownMenuItem onClick={() => { removeDownload(track); toast({ title: "Removed from downloads", description: track.title }); }}>
+              <Trash2 size={14} className="mr-2" /> Remove download
+            </DropdownMenuItem>
+          ) : (
+            <DropdownMenuItem onClick={handleDownload} disabled={downloading}>
+              <Download size={14} className="mr-2" /> {downloading ? "Downloading…" : "Download"}
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onClick={handleShare}>
             <Share2 size={14} className="mr-2" /> Share song
           </DropdownMenuItem>

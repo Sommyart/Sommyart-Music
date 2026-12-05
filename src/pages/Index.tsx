@@ -1,14 +1,18 @@
 import { useState, useMemo } from "react";
-import { Search, X, Star } from "lucide-react";
+import { Search, X, Star, User } from "lucide-react";
+import { Link } from "react-router-dom";
 import { TrackItem } from "@/components/playlist/TrackItem";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { AdBanner } from "@/components/hero/AdBanner";
 import { AlbumShelf } from "@/components/album/AlbumShelf";
 import { ArtistShelf } from "@/components/album/ArtistShelf";
 import { SEO } from "@/components/SEO";
+import { NotificationBell } from "@/components/NotificationPrompt";
+import { UpdateBanner } from "@/components/UpdateBanner";
 
 import { useMusicPlayerContext } from "@/contexts/MusicPlayerContext";
 import { Track } from "@/lib/tracks";
+import { AnnouncementTicker } from "@/components/AnnouncementTicker";
 
 const Index = () => {
   const { playlist, currentTrackIndex, isPlaying, playTrack, newestTrack, newestTracks, songsLoading, kosherTracks, mainTracks } = useMusicPlayerContext();
@@ -52,14 +56,14 @@ const Index = () => {
       "@type": "MusicRecording",
       name: t.title,
       byArtist: { "@type": "MusicGroup", name: t.artist },
-      url: `https://sommyart-muziq.lovable.app/player`,
+      url: `https://music.sommyartimagery.online/player`,
     }));
     return [
       {
         "@context": "https://schema.org",
         "@type": "MusicGroup",
         name: "Sommyart Music",
-        url: "https://sommyart-muziq.lovable.app/",
+        url: "https://music.sommyartimagery.online/",
         description: "Futuristic neon-blue music streaming featuring exclusive tracks and a Kosher Acapella section.",
       },
       ...recordings,
@@ -67,10 +71,10 @@ const Index = () => {
   }, [mainTracks]);
 
   return (
-    <div className="min-h-screen pb-36">
+    <div className="min-h-screen pb-40">
       <SEO
-        title="Sommyart Music — Stream Futuristic Neon Beats"
-        description="Discover and stream exclusive holographic tracks on Sommyart Music. New releases, Kosher Acapella, lyrics and offline playback in one neon-blue PWA."
+        title="Sommyart Music | Stream and Download Music Offline"
+        description="Sommyart Music is the official music app of Sommyart. Stream new songs and albums, make playlists and download music to play offline on Android and the web."
         path="/"
         jsonLd={jsonLd}
       />
@@ -82,14 +86,25 @@ const Index = () => {
             <img src="/images/logo.png" alt="Sommyart" className="w-full h-full object-cover" />
           </div>
           <div>
-            <h1 className="text-xl font-display font-bold tracking-wider text-foreground neon-text">
+            <h1 className="text-lg sm:text-xl whitespace-nowrap font-display font-bold tracking-wider text-foreground neon-text">
               Sommyart Music
             </h1>
             <p className="text-xs text-muted-foreground">Feel the frequency</p>
           </div>
+          <NotificationBell />
+          <Link
+            to="/profile"
+            aria-label="Your profile"
+            className="w-10 h-10 rounded-full glass flex items-center justify-center text-foreground"
+          >
+            <User size={18} className="text-primary" />
+          </Link>
         </div>
       </div>
 
+      <UpdateBanner />
+
+      <AnnouncementTicker />
 
       {/* Featured Picks Ad Banner — also features newest releases */}
       <AdBanner tracks={mainTracks} newReleases={newestTracks} onPlay={handlePlayTrack} />
