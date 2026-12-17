@@ -50,25 +50,20 @@ const Index = () => {
     a.title.localeCompare(b.title)
   );
 
-  const jsonLd = useMemo(() => {
-    const recordings = mainTracks.slice(0, 10).map((t) => ({
-      "@context": "https://schema.org",
-      "@type": "MusicRecording",
-      name: t.title,
-      byArtist: { "@type": "MusicGroup", name: t.artist },
-      url: `https://music.sommyartimagery.online/player`,
-    }));
-    return [
-      {
+  // The site's name and owner are described once in index.html; this lists the newest songs.
+  const jsonLd = useMemo(
+    () =>
+      mainTracks.slice(0, 10).map((t) => ({
         "@context": "https://schema.org",
-        "@type": "MusicGroup",
-        name: "Sommyart Music",
-        url: "https://music.sommyartimagery.online/",
-        description: "Futuristic neon-blue music streaming featuring exclusive tracks and a Kosher Acapella section.",
-      },
-      ...recordings,
-    ];
-  }, [mainTracks]);
+        "@type": "MusicRecording",
+        name: t.title,
+        byArtist: { "@type": "MusicGroup", name: t.artist },
+        url: /^[0-9a-f-]{36}$/i.test(t.id)
+          ? `https://music.sommyartimagery.online/song/${t.id}`
+          : "https://music.sommyartimagery.online/",
+      })),
+    [mainTracks],
+  );
 
   return (
     <div className="min-h-screen pb-40">

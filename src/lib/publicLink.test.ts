@@ -25,8 +25,9 @@ describe("install banner", () => {
 
 describe("link preview card", () => {
   const page = `<html><head><title>Sommyart Music</title>
-    <meta name="description" content="old">
-    <meta property="og:title" content="old">
+    <meta name="description" content="old" data-rh="true">
+    <link rel="canonical" href="https://old/" data-rh="true">
+    <meta property="og:title" content="old" data-rh="true">
     <meta name="twitter:image" content="old.png">
   </head><body></body></html>`;
   it("puts the song's title and cover in place of the site-wide ones", () => {
@@ -34,10 +35,12 @@ describe("link preview card", () => {
       title: `Mi Corazón · Sommy "Art"`, description: "Listen", image: "https://pub.example/c.png",
       url: "https://sommyart-music.vercel.app/song/1", type: "music.song",
     });
-    expect(out).toContain('<meta property="og:title" content="Mi Corazón · Sommy &quot;Art&quot;">');
-    expect(out).toContain('<meta property="og:image" content="https://pub.example/c.png">');
+    expect(out).toContain('<meta property="og:title" content="Mi Corazón · Sommy &quot;Art&quot;" data-rh="true">');
+    expect(out).toContain('<meta property="og:image" content="https://pub.example/c.png" data-rh="true">');
     expect(out).not.toContain('content="old"');
     expect(out).not.toContain("old.png");
+    expect(out).toContain('<link rel="canonical" href="https://sommyart-music.vercel.app/song/1" data-rh="true">');
+    expect(out).not.toContain('href="https://old/"');
     expect(out).toContain("<title>Mi Corazón · Sommy &quot;Art&quot; | Sommyart Music</title>");
   });
 });

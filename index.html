@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Sommyart Music | Stream and Download Music Offline</title>
-    <meta name="description" content="Sommyart Music is the official music app of Sommyart. Stream new songs and albums, make playlists and download music to play offline on Android and the web.">
+    <meta name="description" content="Sommyart Music is the official music app of Sommyart. Stream new songs and albums, make playlists and download music to play offline on Android and the web." data-rh="true">
+    <link rel="canonical" href="https://music.sommyartimagery.online/" data-rh="true">
+    <meta name="application-name" content="Sommyart Music">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#00d4ff">
     <meta name="mobile-web-app-capable" content="yes">
@@ -18,44 +20,51 @@
     <meta name="author" content="Sommyart" />
     <meta name="google-site-verification" content="ILtOe0fbIiOyC5UBmtTkAA5SEEakHFJeMFIvNwSNjOc" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://music.sommyartimagery.online/" />
-    <meta property="og:title" content="Sommyart Music | Stream and Download Music Offline" />
-    <meta property="og:description" content="Holographic music streaming PWA with offline playback, lyrics and a Kosher Acapella section.">
-    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/TzCrR4BEkMYXAtYwLpW4FS6FlWl1/social-images/social-1774607927280-572695.webp">
+    <!-- Link-preview tags for the home page. Each page swaps them for its own (data-rh lets it). -->
+    <meta property="og:type" content="website" data-rh="true" />
+    <meta property="og:site_name" content="Sommyart Music" data-rh="true" />
+    <meta property="og:url" content="https://music.sommyartimagery.online/" data-rh="true" />
+    <meta property="og:title" content="Sommyart Music | Stream and Download Music Offline" data-rh="true" />
+    <meta property="og:description" content="Stream new songs and albums by Sommyart, make playlists and download music to play offline." data-rh="true">
+    <meta property="og:image" content="https://music.sommyartimagery.online/icons/icon-1024.png" data-rh="true">
+    <meta property="og:image:alt" content="Sommyart Music" data-rh="true">
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sommyart Music | Stream and Download Music Offline" />
-    <meta name="twitter:description" content="Holographic music streaming PWA with offline playback, lyrics and a Kosher Acapella section.">
-    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/TzCrR4BEkMYXAtYwLpW4FS6FlWl1/social-images/social-1774607927280-572695.webp">
+    <meta name="twitter:card" content="summary_large_image" data-rh="true" />
+    <meta name="twitter:title" content="Sommyart Music | Stream and Download Music Offline" data-rh="true" />
+    <meta name="twitter:description" content="Stream new songs and albums by Sommyart, make playlists and download music to play offline." data-rh="true">
+    <meta name="twitter:image" content="https://music.sommyartimagery.online/icons/icon-1024.png" data-rh="true">
 
-    <link rel="canonical" href="https://music.sommyartimagery.online/" />
-
+    <!-- Tells Google the site's name ("Sommyart Music") and who runs it. -->
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Sommyart Music",
-        "alternateName": ["Sommyart", "Sommyart Music App"],
-        "url": "https://music.sommyartimagery.online/",
-        "description": "Stream and download music to play offline. New songs, albums and playlists from Sommyart Music artists."
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Sommyart Music",
-        "url": "https://music.sommyartimagery.online/",
-        "logo": "https://music.sommyartimagery.online/icons/icon-512.png",
-        "parentOrganization": { "@type": "Organization", "name": "Sommyart Imagery", "url": "https://sommyartimagery.online/" }
-      }
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Sommyart Music",
+          "alternateName": ["Sommyart", "Sommyart Music App"],
+          "url": "https://music.sommyartimagery.online/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Sommyart Music",
+          "url": "https://music.sommyartimagery.online/",
+          "logo": "https://music.sommyartimagery.online/icons/icon-512.png"
+        }
+      ]
     </script>
   </head>
 
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown only until the app loads, so search engines that don't run the app still see what the site is. -->
+      <main style="font-family:sans-serif;color:#cfefff;background:#060d1a;min-height:100vh;padding:48px 24px">
+        <h1>Sommyart Music</h1>
+        <p>Sommyart Music is the official music app of Sommyart. Stream new songs and albums, make playlists and download music to play offline on Android and the web.</p>
+        <p><a href="/albums" style="color:#00d4ff">Albums</a> · <a href="/playlist" style="color:#00d4ff">All songs</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

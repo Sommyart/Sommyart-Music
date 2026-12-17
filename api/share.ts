@@ -60,9 +60,13 @@ export function withMeta(html: string, m: Meta): string {
     `<meta name="twitter:title" content="${esc(m.title)}">`,
     `<meta name="twitter:description" content="${esc(m.description)}">`,
     `<meta name="twitter:image" content="${esc(m.image)}">`,
-  ].join("\n    ");
+  ]
+    // data-rh lets the app swap these for its own tags once it loads, instead of adding a second set.
+    .map((t) => t.replace(/>$/, ' data-rh="true">'))
+    .join("\n    ");
   return html
     .replace(drop, "")
+    .replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${esc(m.url)}" data-rh="true">`)
     .replace(/<title>[^<]*<\/title>/i, `<title>${esc(m.title)} | Sommyart Music</title>`)
     .replace(/<\/head>/i, `    ${tags}\n  </head>`);
 }
