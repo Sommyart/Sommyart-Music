@@ -1,3 +1,4 @@
+import { CoverImage } from "@/components/CoverImage";
 import { useNavigate } from "react-router-dom";
 import { Users } from "lucide-react";
 import { useArtists } from "@/hooks/useAlbums";
@@ -23,12 +24,7 @@ export function ArtistShelf() {
             className="w-24 shrink-0 text-center"
           >
             <div className="w-24 h-24 rounded-full overflow-hidden neon-border mb-2">
-              <img
-                src={artist.imageUrl}
-                alt={artist.name}
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+              <CoverImage src={artist.imageUrl} alt={artist.name} className="w-full h-full object-cover" />
             </div>
             <p className="text-[11px] font-medium text-foreground leading-tight">{artist.name}</p>
           </button>

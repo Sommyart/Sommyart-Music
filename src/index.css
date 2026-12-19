@@ -1,4 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+/* Fonts ship inside the app so the look is the same with no internet. */
+@import '@fontsource/orbitron/latin-400.css';
+@import '@fontsource/orbitron/latin-500.css';
+@import '@fontsource/orbitron/latin-600.css';
+@import '@fontsource/orbitron/latin-700.css';
+@import '@fontsource/orbitron/latin-800.css';
+@import '@fontsource/orbitron/latin-900.css';
+@import '@fontsource/inter/latin-300.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
 
 @tailwind base;
 @tailwind components;
@@ -56,14 +66,69 @@
   }
 }
 
+/* Black with neon green. Switched on from Profile. */
+:root.skin-green {
+  --background: 120 12% 3%;
+  --foreground: 120 100% 92%;
+  --card: 120 18% 7%;
+  --card-foreground: 120 100% 92%;
+  --popover: 120 18% 7%;
+  --popover-foreground: 120 100% 92%;
+  --primary: 112 100% 54%;
+  --primary-foreground: 120 12% 3%;
+  --secondary: 120 14% 12%;
+  --secondary-foreground: 120 100% 85%;
+  --muted: 120 12% 10%;
+  --muted-foreground: 120 12% 58%;
+  --accent: 100 100% 45%;
+  --accent-foreground: 120 12% 3%;
+  --border: 120 25% 16%;
+  --input: 120 25% 16%;
+  --ring: 112 100% 54%;
+  --neon-cyan: 112 100% 54%;
+  --neon-blue: 130 100% 45%;
+  --neon-purple: 95 100% 50%;
+  --glass-bg: 120 18% 7%;
+  --glass-border: 112 100% 54%;
+  --sidebar-background: 120 12% 3%;
+  --sidebar-foreground: 120 100% 92%;
+  --sidebar-primary: 112 100% 54%;
+  --sidebar-primary-foreground: 120 12% 3%;
+  --sidebar-accent: 120 14% 12%;
+  --sidebar-accent-foreground: 120 100% 92%;
+  --sidebar-border: 120 25% 16%;
+  --sidebar-ring: 112 100% 54%;
+}
+
 @layer base {
   * {
     @apply border-border;
+  }
+  html {
+    overflow-x: hidden;
   }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     overflow-x: hidden;
+  }
+  /* Behave like an app, not a web page: pressing and holding does not select text or show
+     the Copy / Select all / Share bar, and taps do not flash. Typing boxes still work. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  body, body * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input, textarea, [contenteditable="true"], .selectable, .selectable * {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  img, svg, video {
+    -webkit-user-drag: none;
+    user-drag: none;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
@@ -144,3 +209,29 @@
 .animate-float { animation: float 3s ease-in-out infinite; }
 .animate-pulse-neon { animation: pulse-neon 2s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Scrolling announcement strip: two copies of the text slide left so the loop is seamless. */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker-scroll linear infinite;
+}
+.ticker-mask {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* Hide a scroll area's bar but keep it scrollable (lyrics box on PC). */
+@layer utilities {
+  .scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
