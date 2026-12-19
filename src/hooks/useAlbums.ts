@@ -71,6 +71,7 @@ export function mapSong(s: any): Track {
     artistId: s.artist_id ?? null,
     trackNumber: s.track_number ?? null,
     description: s.description ?? null,
+    category: s.category ?? undefined,
     artistIds: [s.artist_id, ...collabs.map((c) => c.id)].filter(Boolean),
   };
 }

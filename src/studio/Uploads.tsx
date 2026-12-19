@@ -106,7 +106,7 @@ function useIncoming(kind: "single" | "album", apply: (batch: SharedBatch) => vo
   }, [batch?.id]);
 }
 
-export function SingleUpload({ artists, onPublished, owner }: { artists: Artist[]; onPublished: () => void; owner?: Owner }) {
+export function SingleUpload({ artists, onPublished, owner, kosher = false }: { artists: Artist[]; onPublished: () => void; owner?: Owner; kosher?: boolean }) {
   const [file, setFile] = useState<File | null>(null);
   const [title, setTitle] = useState("");
   const [artist, setArtist] = useState(owner?.artistName ?? "Sommyart");
@@ -137,7 +137,7 @@ export function SingleUpload({ artists, onPublished, owner }: { artists: Artist[
     e.preventDefault();
     if (!file) return toast.error("Choose a song file first");
     let when: string | null = null;
-    try { when = releaseAt ? releaseTime(releaseAt) : null; } catch (err: any) { return toast.error(err.message); }
+    try { when = !kosher && releaseAt ? releaseTime(releaseAt) : null; } catch (err: any) { return toast.error(err.message); }
     setBusy(true);
     try {
       setStep("Uploading cover…");
@@ -161,6 +161,7 @@ export function SingleUpload({ artists, onPublished, owner }: { artists: Artist[
         title: title.trim(), artist: owner ? owner.artistName : artist.trim(), artist_id: artistId,
         genre: genre.trim() || null, description: description.trim() || null, audio_url: audioUrl, cover_art_url: coverUrl,
         uploaded_at: new Date().toISOString(),
+        ...(kosher ? { category: "kosher" } : {}),
       }).select("id").single();
       if (error) throw new Error(error.message);
       const featured = collabs.filter((c) => c !== artistId);
@@ -171,7 +172,7 @@ export function SingleUpload({ artists, onPublished, owner }: { artists: Artist[
           toast.warning("Song published, but featured artists were not saved", { description: err.message });
         }
       }
-      toast.success("Published", { description: `"${title}" is live for all listeners.` });
+      toast.success("Published", { description: kosher ? `"${title}" is now in the Kosher Music section.` : `"${title}" is live for all listeners.` });
       setFile(null); setTitle(""); setGenre(""); setDescription(""); setCollabs([]); setCover(null);
       onPublished();
     } catch (err: any) {
@@ -211,11 +212,11 @@ export function SingleUpload({ artists, onPublished, owner }: { artists: Artist[
         <Textarea id="sdesc" rows={3} maxLength={1500} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What is this song about? (optional)" />
       </div>
       <CoverPicker file={cover} onChange={setCover} />
-      <ScheduleField value={releaseAt} onChange={setReleaseAt} disabled={busy} />
+      {!kosher && <ScheduleField value={releaseAt} onChange={setReleaseAt} disabled={busy} />}
       <Button type="submit" className="w-full h-12 text-base" disabled={busy || !file}>
-        {busy ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{step}</> : releaseAt ? "Schedule song" : "Publish song"}
+        {busy ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />{step}</> : kosher ? "Publish to Kosher Music" : releaseAt ? "Schedule song" : "Publish song"}
       </Button>
-      <ScheduledList />
+      {!kosher && <ScheduledList />}
     </form>
   );
 }

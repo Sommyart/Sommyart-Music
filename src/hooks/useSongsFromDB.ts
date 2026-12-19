@@ -130,8 +130,13 @@ export function useSongsFromDB() {
     return () => window.removeEventListener("online", handleOnline);
   }, [fetchSongs]);
 
-  const allSongs = [...songs, ...staticKosherTracks.filter(kt => !songs.some(s => s.id === kt.id))]
+  // Songs uploaded from Studio's Kosher tab carry category "kosher": they join the Kosher Music
+  // section (after the built-in ones) and stay out of the main list.
+  const mainSongs = songs.filter((s) => s.category !== "kosher");
+  const kosherTracks = [...staticKosherTracks, ...songs.filter((s) => s.category === "kosher" && !staticKosherTracks.some((k) => k.id === s.id))]
+    .sort((a, b) => a.title.localeCompare(b.title));
+  const allSongs = [...mainSongs, ...kosherTracks.filter(kt => !mainSongs.some(s => s.id === kt.id))]
     .sort((a, b) => a.title.localeCompare(b.title));
 
-  return { songs, allSongs, kosherTracks: staticKosherTracks, loading, newestTrack, newestTracks, refetch: fetchSongs };
+  return { songs: mainSongs, allSongs, kosherTracks, loading, newestTrack, newestTracks, refetch: fetchSongs };
 }

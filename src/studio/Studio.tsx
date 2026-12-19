@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Copy, Loader2, LogOut, Mic2, Pencil, Trash2, AlertCircle, KeyRound, Music2, Disc3, Users, Inbox, Megaphone, BarChart3, Library as LibraryIcon } from "lucide-react";
+import { Copy, Loader2, LogOut, Mic2, Pencil, Trash2, AlertCircle, KeyRound, Music2, Disc3, Users, Inbox, Megaphone, BarChart3, Star, Library as LibraryIcon } from "lucide-react";
 
 /** A Studio tab: icon above a short name, roomy enough to read on a phone. */
 const TAB = "flex-col gap-1 h-auto py-2 px-1 text-xs whitespace-normal";
@@ -21,6 +21,16 @@ import { AnalyticsPanel } from "./Analytics";
 import { ApplyForm, WaitingScreen, ArtistPortal, Application } from "./ArtistAccess";
 import { kosherTracks } from "@/lib/tracks";
 import { useSharedTab } from "./sharedFiles";
+
+/** Upload to the Kosher Music section: same form as a single, saved with category "kosher". */
+function KosherPanel({ artists, onPublished }: { artists: any[]; onPublished: () => void }) {
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">Songs added here go straight into the Kosher Music section of the app, not the main list. Keep the words neutral: God, Hashem, the Creator.</p>
+      <SingleUpload artists={artists} onPublished={onPublished} kosher />
+    </div>
+  );
+}
 
 /** "Pop, Rock" counts as two genres. */
 const genresOf = (g?: string | null) =>
@@ -287,7 +297,7 @@ function Library({ refreshKey, onChanged, artists }: { refreshKey: number; onCha
               </div>
             ))}
             <p className="text-xs text-muted-foreground">
-              These five live in the app's Kosher Music section and are shown here for reference only. To change them, tell Claude.
+              These are built into the app's Kosher Music section and are shown here for reference only. To change them, tell Claude. Songs you add in the Kosher tab appear in the Library tab, where you can remove them.
             </p>
           </div>
         )}
@@ -382,9 +392,10 @@ export default function Studio() {
       <main className="max-w-2xl mx-auto px-4 pt-6">
         <Tabs value={tab} onValueChange={setTab}>
           {/* Three per row on phones (two rows), all in one row on wider screens; icon above each name. */}
-          <TabsList className={`grid w-full h-auto gap-1 mb-6 grid-cols-3 ${isAdmin ? "sm:grid-cols-7" : "sm:grid-cols-5"}`}>
+          <TabsList className={`grid w-full h-auto gap-1 mb-6 grid-cols-3 ${isAdmin ? "sm:grid-cols-8" : "sm:grid-cols-5"}`}>
             <TabsTrigger value="single" className={TAB}><Music2 className="w-4 h-4" />Single</TabsTrigger>
             <TabsTrigger value="album" className={TAB}><Disc3 className="w-4 h-4" />Album</TabsTrigger>
+            {isAdmin && <TabsTrigger value="kosher" className={TAB}><Star className="w-4 h-4" />Kosher</TabsTrigger>}
             <TabsTrigger value="library" className={TAB}><LibraryIcon className="w-4 h-4" />Library</TabsTrigger>
             <TabsTrigger value="artists" className={TAB}><Users className="w-4 h-4" />Artists</TabsTrigger>
             <TabsTrigger value="requests" className={`${TAB} relative`}>
@@ -398,6 +409,7 @@ export default function Studio() {
           </TabsList>
           <TabsContent value="single"><SingleUpload artists={artists} onPublished={bump} /></TabsContent>
           <TabsContent value="album"><AlbumUpload artists={artists} onPublished={bump} /></TabsContent>
+          {isAdmin && <TabsContent value="kosher"><KosherPanel artists={artists} onPublished={bump} /></TabsContent>}
           <TabsContent value="library"><Library refreshKey={refreshKey} onChanged={bump} artists={artists} /></TabsContent>
           <TabsContent value="artists"><ArtistsPanel refreshKey={refreshKey} onChanged={bump} /></TabsContent>
           <TabsContent value="requests"><RequestsPanel refreshKey={refreshKey} onChanged={bump} /></TabsContent>
