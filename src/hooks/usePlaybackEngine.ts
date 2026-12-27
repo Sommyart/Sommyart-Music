@@ -1,3 +1,4 @@
+import { MAX_BOOST } from "@/lib/volume";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { setPlaybackElement } from "@/lib/audioOutputs";
 import { Track } from "@/lib/tracks";
@@ -32,11 +33,11 @@ interface PlayContextArgs {
  * "Up Next" queue, shuffle/repeat modes and the position/duration state.
  */
 const BOOST_KEY = "sommyart.boost";
-/** Saved volume boost on this device: 1 (off) to 2 (200%). */
+/** Saved volume boost on this device: 1 (off) to MAX_BOOST (400%). */
 function readBoost(): number {
   try {
     const v = parseFloat(localStorage.getItem(BOOST_KEY) || "1");
-    return v >= 1 && v <= 2 ? v : 1;
+    return v >= 1 && v <= MAX_BOOST ? v : 1;
   } catch {
     return 1;
   }
@@ -853,7 +854,7 @@ export function usePlaybackEngine(library: Track[], audioEnabled: boolean = true
   }, []);
 
   const setBoost = useCallback((b: number) => {
-    const next = Math.round(Math.min(2, Math.max(1, b)) * 20) / 20;
+    const next = Math.round(Math.min(MAX_BOOST, Math.max(1, b)) * 20) / 20;
     setBoostState(next);
     setBoostIssue(null);
     try {

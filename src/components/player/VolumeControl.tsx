@@ -1,22 +1,23 @@
 import { Volume1, Volume2, VolumeX } from "lucide-react";
 import { Scrubber } from "@/components/player/Scrubber";
 import { useMusicPlayerContext } from "@/contexts/MusicPlayerContext";
+import { positionToLevel, levelToPosition } from "@/lib/volume";
 
 /**
- * Mute toggle plus one volume slider that goes from 0% to 200%.
+ * Mute toggle plus one volume slider that goes from 0% to 400%.
  * The first half is the normal volume. The tick in the middle is 100%, the phone's own maximum;
  * past it the sound is boosted (louder than the phone alone can play it).
  */
 export function VolumeControl({ className = "" }: { className?: string }) {
   const { volume, muted, setVolume, toggleMute, boost, boostIssue, setBoost } = useMusicPlayerContext();
-  // 0 to 2. Only a full volume can carry a boost (a volume set from another device drops it).
+  // 0 to MAX_BOOST. Only a full volume can carry a boost (a volume set from another device drops it).
   const level = muted ? 0 : volume >= 0.999 ? boost : volume;
   const Icon = level === 0 ? VolumeX : level < 0.5 ? Volume1 : Volume2;
   const pct = Math.round(level * 100);
   const boosted = level > 1;
 
   const onLevel = (v: number) => {
-    let l = Math.min(2, Math.max(0, v * 2));
+    let l = positionToLevel(v);
     if (Math.abs(l - 1) < 0.04) l = 1; // easy to land on exactly 100%
     if (l > 1) {
       setVolume(1);
@@ -42,7 +43,7 @@ export function VolumeControl({ className = "" }: { className?: string }) {
         </button>
         <Scrubber
           className="flex-1 min-w-24"
-          value={level / 2}
+          value={levelToPosition(level)}
           live
           onCommit={onLevel}
           label="Volume"
@@ -59,7 +60,7 @@ export function VolumeControl({ className = "" }: { className?: string }) {
       ) : (
         boosted && (
           <p className="pl-12 text-[11px] text-muted-foreground">
-            Boosted past the phone's maximum. Keep it low with headphones to protect your hearing.
+            Boosted past the phone's maximum. At this level the sound is very loud and can distort. Keep it low with headphones to protect your hearing.
           </p>
         )
       )}
