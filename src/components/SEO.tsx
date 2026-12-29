@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://sommyart-muziq.lovable.app";
+const SITE_URL = "https://music.sommyartimagery.online";
 
 interface SEOProps {
   title: string;

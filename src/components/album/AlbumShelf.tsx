@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Disc3 } from "lucide-react";
 import { useAlbums } from "@/hooks/useAlbums";
+import { CoverImage } from "@/components/CoverImage";
 
 /** Horizontal album shelf for the home screen. */
 export function AlbumShelf() {
@@ -31,12 +32,7 @@ export function AlbumShelf() {
             className="w-36 shrink-0 text-left"
           >
             <div className="w-36 h-36 rounded-2xl overflow-hidden glass neon-border mb-2">
-              <img
-                src={album.coverUrl}
-                alt={`${album.title} album cover`}
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+              <CoverImage src={album.coverUrl} alt={`${album.title} album cover`} className="w-full h-full object-cover" />
             </div>
             <p className="text-xs font-medium text-foreground truncate">{album.title}</p>
             <p className="text-[10px] text-muted-foreground truncate">{album.artistName}</p>

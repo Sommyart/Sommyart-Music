@@ -1,11 +1,12 @@
 import { Download, Trash2, Play, Pause, HardDrive } from "lucide-react";
+import { MarqueeText } from "@/components/MarqueeText";
 import { useDownloadContext } from "@/contexts/DownloadContext";
 import { useMusicPlayerContext } from "@/contexts/MusicPlayerContext";
 import { useState, useEffect } from "react";
-import { extractCoverArt } from "@/lib/extractCoverArt";
 import { Track } from "@/lib/tracks";
 import { Progress } from "@/components/ui/progress";
 import { SEO } from "@/components/SEO";
+import { useSongCover } from "@/hooks/useSongCover";
 
 function formatBytes(bytes: number): string {
   if (!bytes || bytes < 1024) return `${bytes || 0} B`;
@@ -16,27 +17,21 @@ function formatBytes(bytes: number): string {
   return `${v.toFixed(v >= 100 ? 0 : 1)} ${units[i]}`;
 }
 
-function DownloadedTrackItem({ track, onRemove }: { track: Track & { downloadedAt: string }; onRemove: () => void }) {
-  const { playlist, currentTrackIndex, isPlaying, playTrack } = useMusicPlayerContext();
-  const [cover, setCover] = useState<string | null>(null);
+function DownloadedTrackItem({ track, list, onRemove }: { track: Track & { downloadedAt: string }; list: Track[]; onRemove: () => void }) {
+  const { currentTrack, isPlaying, playContext } = useMusicPlayerContext();
 
-  useEffect(() => {
-    extractCoverArt(track.audioUrl).then((c) => { if (c) setCover(c); });
-  }, [track.audioUrl]);
-
-  const displayCover = cover || track.coverUrl;
-  const originalIndex = playlist.findIndex((t) => t.id === track.id);
-  const isActive = currentTrackIndex === originalIndex;
+  const displayCover = useSongCover(track, true);
+  const isActive = currentTrack?.id === track.id;
   const playing = isActive && isPlaying;
 
   return (
     <div className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all ${isActive ? "glass neon-border" : "hover:bg-secondary/50"}`}>
-      <button onClick={() => originalIndex >= 0 && playTrack(originalIndex)} className="flex items-center gap-3 flex-1 min-w-0">
+      <button onClick={() => playContext({ type: "downloads", id: "downloads", tracks: list, startIndex: Math.max(0, list.findIndex((t) => t.id === track.id)) })} className="flex items-center gap-3 flex-1 min-w-0">
         <div className={`w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 ${isActive ? "neon-glow" : ""}`}>
           <img src={displayCover} alt={track.title} className="w-full h-full object-cover" />
         </div>
         <div className="flex-1 text-left min-w-0">
-          <p className={`text-sm font-medium truncate ${isActive ? "text-primary neon-text" : "text-foreground"}`}>{track.title}</p>
+          <MarqueeText text={track.title} active={isActive} className={`text-sm font-medium ${isActive ? "text-primary neon-text" : "text-foreground"}`} />
           <p className="text-xs text-muted-foreground truncate">{track.artist}</p>
         </div>
         <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`}>
@@ -63,7 +58,7 @@ const DownloadsScreen = () => {
   const usedPct = storage.quotaBytes > 0 ? (storage.usedBytes / storage.quotaBytes) * 100 : 0;
 
   return (
-    <div className="min-h-screen pb-36">
+    <div className="min-h-screen pb-40">
       <SEO
         title="Offline Downloads | Sommyart Music"
         description="Manage tracks saved for offline playback on Sommyart Music. Listen to your favourite holographic beats anywhere — no connection required."
@@ -125,7 +120,7 @@ const DownloadsScreen = () => {
       ) : (
         <div className="px-4 space-y-1">
           {downloadedTracks.map((track) => (
-            <DownloadedTrackItem key={track.id} track={track} onRemove={() => removeDownload(track)} />
+            <DownloadedTrackItem key={track.id} track={track} list={downloadedTracks} onRemove={() => removeDownload(track)} />
           ))}
         </div>
       )}

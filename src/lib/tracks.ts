@@ -16,6 +16,9 @@ export interface Track {
   albumId?: string | null;
   artistId?: string | null;
   trackNumber?: number | null;
+  description?: string | null;
+  /** Every artist on the song: the main artist first, then collaborators. */
+  artistIds?: string[];
 }
 
 // Static fallback tracks — sorted alphabetically by title
@@ -66,4 +69,5 @@ export const kosherTracks: Track[] = [
   { id: "k3", title: "Kadosh Adonai (Weight of Glory)", artist: "Sommyart", audioUrl: "/music/Kadosh_Adonai_Weight_of_Glory.mp3", coverUrl: "/images/logo.png", category: "kosher", genre: "Hebrew Worship" },
   { id: "k4", title: "Return to Hashem", artist: "Sommyart", audioUrl: "/music/Return_to_Hashem_Track_3.mp3", coverUrl: "/images/logo.png", category: "kosher", genre: "Hebrew Worship" },
   { id: "k5", title: "Shabbat Shalom (Sacred Stillness)", artist: "Sommyart", audioUrl: "/music/Shabbat_Shalom_Sacred_Stillness.mp3", coverUrl: "/images/logo.png", category: "kosher", genre: "Hebrew Worship" },
+  { id: "k6", title: "Shema Shabbat", artist: "Sommyart", audioUrl: "/music/Shema_Shabbat.mp3", coverUrl: "/images/logo.png", category: "kosher", genre: "Hebrew Worship" },
 ].sort((a, b) => a.title.localeCompare(b.title));

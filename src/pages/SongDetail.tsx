@@ -7,6 +7,7 @@ import { SEO } from "@/components/SEO";
 import { setPendingDestination } from "@/lib/pendingDestination";
 import { toast } from "@/hooks/use-toast";
 import { Track } from "@/lib/tracks";
+import { songLink } from "@/lib/publicLink";
 
 const SongDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -41,7 +42,7 @@ const SongDetail = () => {
     navigate(`/player`, { replace: true });
   }, [autoplay, started, track, authed, playSingle, navigate]);
 
-  const shareUrl = `${window.location.origin}/song/${id}`;
+  const shareUrl = songLink(id ?? "");
 
   const handleShare = async () => {
     if (!track) return;
@@ -81,7 +82,7 @@ const SongDetail = () => {
   }
 
   return (
-    <div className="min-h-screen pb-36">
+    <div className="min-h-screen pb-40">
       <SEO
         title={`${track.title} — ${track.artist} | Sommyart Music`}
         description={`Listen to ${track.title} by ${track.artist}${
@@ -125,6 +126,11 @@ const SongDetail = () => {
             <span className="mt-2 text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">
               {track.genre}
             </span>
+          )}
+          {track.description && (
+            <p className="mt-4 text-sm text-muted-foreground leading-relaxed whitespace-pre-line text-left w-full">
+              {track.description}
+            </p>
           )}
         </div>
 
