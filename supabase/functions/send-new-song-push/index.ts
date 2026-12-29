@@ -76,9 +76,6 @@ function describe(songs: Song[], personal: boolean) {
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
 
-  const expected = Deno.env.get("PUSH_WEBHOOK_SECRET");
-  if (!expected || req.headers.get("x-webhook-secret") !== expected) return json({ error: "Not allowed" }, 401);
-
   const saRaw = Deno.env.get("FIREBASE_SERVICE_ACCOUNT");
   if (!saRaw) return json({ error: "FIREBASE_SERVICE_ACCOUNT is not set" }, 503);
 
@@ -92,6 +89,11 @@ Deno.serve(async (req) => {
   if (!songIds.length) return json({ sent: 0, reason: "no songs" });
 
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+  // The shared secret lives only in the database; ask it whether the caller knows it.
+  const given = req.headers.get("x-webhook-secret") ?? "";
+  const { data: allowed } = await db.rpc("push_webhook_secret_ok", { p_secret: given });
+  if (allowed !== true) return json({ error: "Not allowed" }, 401);
 
   // Collaborators are saved a moment after the song itself; give them time to land.
   await sleep(4000);
